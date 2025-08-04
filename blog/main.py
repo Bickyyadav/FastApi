@@ -25,10 +25,10 @@ def create(request: schemas.Blog,db:Session=Depends(get_db)):
     return new_blog
 
 
-@app.get("/blog")
-def all(db:Session=Depends(get_db)):
-    blogs = db.query(model.Blog).all()
-    return blogs
+# @app.get("/blog")
+# def all(db:Session=Depends(get_db)):
+#     blogs = db.query(model.Blog).all()
+#     return blogs
 
 @app.get("/blog/{id}",status_code=status.HTTP_201_CREATED,response_model=schemas.ShowBlog)
 def all(id,response:Response,db:Session=Depends(get_db)):

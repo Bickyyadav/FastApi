@@ -2,10 +2,10 @@ from pydantic import BaseModel
 
 class Blog(BaseModel):
     title: str
-    desciption: str
+    description: str
 
 
-    # for the pydantic model  we call it as schema
+# for the pydantic model  we call it as schema
 
 
 class ShowBlog(BaseModel):
@@ -24,3 +24,8 @@ class ShowUser(BaseModel):
     email:str
     class config():
         orm_model=True
+
+
+class Login(BaseModel):
+    username:str
+    password:str
